@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Mail-Finder Automatisierung für B2B-Outreach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header - Hellblauer Hintergrund */
+        header {
+            padding: 20px 0;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        /* Hero Section - Hellblauer Hintergrund */
+        .hero {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            padding: 10px 0 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: #475569;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: #0ea5e9;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Video Section - White background */
+        .video-section {
+            background: #ffffff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .video-section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .video-section .subtitle {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            background: #f8fafc;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 16px;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #475569;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border-radius: 16px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        /* Steps - Erweiterte Breite für Desktop */
+        .steps {
+            display: grid;
+            gap: 30px;
+            margin: 40px 0;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step {
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .step li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        /* Advantages Table */
+        .advantages-table {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .advantage-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .advantage-row:last-child {
+            border-bottom: none;
+        }
+
+        .advantage-icon {
+            padding: 25px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .advantage-text {
+            padding: 25px;
+            color: #374151;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Target Audience List */
+        .target-list {
+            display: grid;
+            gap: 15px;
+            margin: 40px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .target-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .target-item:before {
+            content: "•";
+            font-size: 1.5rem;
+            color: #0ea5e9;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .target-item-text {
+            flex: 1;
+            font-size: 1rem;
+            color: #000000;
+        }
+
+        /* Case Study - White background */
+        .case-study {
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 80px 0;
+        }
+
+        .case-study h2 {
+            color: #0f172a;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .case-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .case-content p {
+            color: #374151;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .case-highlight {
+            color: #0ea5e9;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section - Light blue background */
+        .cta {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #1a1a1a;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cta-button.primary {
+            background: #0ea5e9;
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .cta-button.primary:hover {
+            background: #0284c7;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #0ea5e9;
+            border: 2px solid #0ea5e9;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+        }
+
+        .cta-button.secondary:hover {
+            background: #0ea5e9;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            border-bottom-color: #0ea5e9;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .step {
+                padding: 25px;
+            }
+
+            .video-section {
+                padding: 60px 0;
+            }
+
+            .case-study {
+                padding: 60px 0;
+            }
+
+            .case-content {
+                padding: 25px;
+            }
+
+            .cta {
+                padding: 60px 0;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .advantage-row {
+                grid-template-columns: 1fr;
+            }
+
+            .advantage-icon {
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .target-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+
+            .step {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .step ul {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header mit Logo -->
+    <header>
+        <div class="container" style="display: flex; align-items: center;">
+            <img src="snapedit_1755765186967.png" alt="Logo" style="height: 120px;">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 style="line-height: 1.2;">Automatisiert die richtigen E-Mail-Adressen – direkt vom Geschäftsführer.</h1>
+            <p class="subtitle">Cold-Emails waren noch nie so präzise: Unsere KI findet für dich den direkten Draht zur Entscheidungsebene.</p>
+            <div class="divider"></div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2>Alles, was du wissen musst – in unter 4 Minuten</h2>
+            <p class="subtitle">Technischer Hintergrund. Funktionsweise. Idealtypische Nutzer. Preis & Setup.<br>In diesem Video erfährst du alles, was du brauchst, um die Automatisierung zu verstehen.</p>
+            
+            <div class="video-container">
+                <iframe src="https://player.vimeo.com/video/1111970934?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0" 
+                        width="900" 
+                        height="506" 
+                        frameborder="0" 
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write" 
+                        title="E-Mail-Finder Automatisierung Erklärungsvideo"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Was macht die KI? -->
+    <section class="section">
+        <div class="container">
+            <h2>Was macht die KI eigentlich?</h2>
+            <div class="section-content">
+                <p>Unsere KI kombiniert öffentlich verfügbare Informationen und ermittelt valide, zustellbare E-Mail-Adressen – basierend auf dem Namen des gewünschten Ansprechpartners und der entsprechenden Unternehmensdomain. So erreichst du exakt die richtigen Personen – persönlich, direkt und effizient.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- So funktioniert's -->
+    <section class="section">
+        <div class="container">
+            <h2>So funktioniert's</h2>
+            <div class="section-content">
+                <div class="steps">
+                    <div class="step">
+                        <h3>🔍 Dateneingabe</h3>
+                        <ul>
+                            <li>Vor- und Nachname & Domain</li>
+                            <li>Kompatibel mit Exporten aus Northdata, Crefoadress etc.</li>
+                            <li>Oder Manuelle Eingabe, CSV-Upload/direkte Anbindung an dein CRM</li>
+                        </ul>
+                    </div>
+                    <div class="step">
+                        <h3>🤖 Intelligente Generierung</h3>
+                        <ul>
+                            <li>KI erzeugt systematisch alle gängigen E-Mail-Kombinationen</li>
+                            <li>Überprüfung der Kombinationen auf Gültigkeit und Zustellbarkeit via API</li>
+                            <li>Validieren</li>
+                        </ul>
+                    </div>
+                    <div class="step">
+                        <h3>📬 Ausgabe & Integration</h3>
+                        <ul>
+                            <li>Ausspielung der gültigsten, technisch verifizierten E-Mail-Adresse</li>
+                            <li>Export als CSV oder automatische Übergabe an deine Systeme</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vorteile auf einen Blick -->
+    <section class="section">
+        <div class="container">
+            <h2>Die Vorteile auf einen Blick</h2>
+            <div class="section-content">
+                <div class="advantages-table">
+                    <div class="advantage-row">
+                        <div class="advantage-icon">📈 Mehr Umsatz</div>
+                        <div class="advantage-text">Höhere Open- & Responserates</div>
+                    </div>
+                    <div class="advantage-row">
+                        <div class="advantage-icon">🎯 Direkt zur Entscheidungsebene</div>
+                        <div class="advantage-text">Umgehe das Sekretariat und spreche Geschäftsführer direkt an</div>
+                    </div>
+                    <div class="advantage-row">
+                        <div class="advantage-icon">🧠 KI-gestützt</div>
+                        <div class="advantage-text">Intelligente Kombination & Verifikation durch moderne KI-Technik</div>
+                    </div>
+                    <div class="advantage-row">
+                        <div class="advantage-icon">✅ DSGVO-konform</div>
+                        <div class="advantage-text">Verwendet ausschließlich öffentlich zugängliche Daten</div>
+                    </div>
+                    <div class="advantage-row">
+                        <div class="advantage-icon">🔄 100 % automatisiert</div>
+                        <div class="advantage-text">Kein manuelles Suchen oder Validieren mehr</div>
+                    </div>
+                    <div class="advantage-row">
+                        <div class="advantage-icon">🔌 Nahtlose Integration</div>
+                        <div class="advantage-text">Kompatibel mit deinen Tools und Workflows</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Für wen ist das ideal? -->
+    <section class="section">
+        <div class="container">
+            <h2>Für wen ist das ideal?</h2>
+            <div class="section-content">
+                <p>Diese Lösung ist gemacht für alle, die im B2B-Marketing und -Vertrieb Zeit sparen, bessere Leads generieren und auf Entscheider-Level kommunizieren wollen:</p>
+                
+                <div class="target-list">
+                    <div class="target-item">
+                        <div class="target-item-text">Marketingagenturen</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-item-text">B2B-Vertriebsteams</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-item-text">Freelancer & Berater</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-item-text">SaaS- und Software-Unternehmen</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-item-text">IT- & Digitaldienstleister</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-item-text">Lead-Generation-Services</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Kostenloses Infogespräch vereinbaren</h2>
+            <div class="cta-buttons">
+                <a href="mailto:jannisquester@gf-mails.de" class="cta-button primary">Informationsgespräch vereinbaren</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rechtsdokumente</h3>
+                    <div class="footer-links">
+                        <a href="https://vicora-consulting.de/impressum" target="_blank">Impressum</a>
+                        <a href="https://vicora-consulting.de/datenschutz" target="_blank">Datenschutz</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Script für bessere Vimeo-Integration
+        document.addEventListener('DOMContentLoaded', function() {
+            const iframe = document.querySelector('.video-container iframe');
+            if (iframe) {
+                iframe.addEventListener('load', function() {
+                    console.log('Video geladen');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
